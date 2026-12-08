@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration and Login</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: lightblue;
+            text-align: center;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            margin: 20px auto;
+            width: 300px;
+            border-radius: 10px;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>User Registration</h1>
+
+<div class="box">
+    <input type="text" id="name" placeholder="Enter Name"><br>
+    <input type="email" id="email" placeholder="Enter Email"><br>
+    <input type="password" id="password" placeholder="Enter Password"><br>
+    <button onclick="register()">Register</button>
+</div>
+
+<div class="box">
+    <h2>User Login</h2>
+    <input type="email" id="loginEmail" placeholder="Enter Email"><br>
+    <input type="password" id="loginPassword" placeholder="Enter Password"><br>
+    <button onclick="login()">Login</button>
+</div>
+
+<div class="box">
+    <h2>User Profile</h2>
+    <p id="profile">No user logged in.</p>
+</div>
+
+<div class="box">
+    <h2>Payment</h2>
+    <input type="number" id="amount" placeholder="Enter Amount"><br>
+    <button onclick="payment()">Pay</button>
+    <p id="result"></p>
+</div>
+
+<script>
+    let user = {};
+
+    function register() {
+        user.name = document.getElementById("name").value;
+        user.email = document.getElementById("email").value;
+        user.password = document.getElementById("password").value;
+
+        if (user.name === "" || user.email === "" ||
+            user.password === "") {
+            alert("Please fill all fields");
+            return;
+        }
+
+        alert("Registration Successful");
+    }
+
+    function login() {
+        let email = document.getElementById("loginEmail").value;
+        let password = document.getElementById("loginPassword").value;
+
+        if (email === user.email && password === user.password) {
+            document.getElementById("profile").innerHTML =
+                "Name: " + user.name + "<br>Email: " + user.email;
+            alert("Login Successful");
+        } else {
+            alert("Invalid Email or Password");
+        }
+    }
+
+    function payment() {
+        let amount = Number(document.getElementById("amount").value);
+
+        if (amount > 0) {
+            document.getElementById("result").innerHTML =
+                "Payment of ₹" + amount + " successful (demo)";
+        } else {
+            document.getElementById("result").innerHTML =
+                "Please enter a valid amount";
+        }
+    }
+</script>
+
+</body>
+</html>
